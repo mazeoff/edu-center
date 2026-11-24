@@ -1,0 +1,50 @@
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 640px;
+    padding-block: 100px;
+    overflow: hidden;
+
+    background: var(--color-primary);
+    color: white;
+
+    @media (max-width: 768px) {
+        min-height: 520px;
+        padding-block: 80px;
+    }
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+}
+
+.badge {
+    display: inline-block;
+    margin-bottom: 28px;
+
+    color: var(--color-accent);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.title {
+    margin: 0;
+    font-size: clamp(42px, 6vw, 80px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+}
+
+.description {
+    max-width: 650px;
+    margin: 32px 0 40px;
+
+    color: #dce6fc;
+    font-size: clamp(17px, 2vw, 20px);
+    line-height: 1.65;
+}

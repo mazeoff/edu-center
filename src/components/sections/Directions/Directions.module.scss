@@ -1,0 +1,51 @@
+.section {
+    padding-block: 100px;
+    background: white;
+
+    @media (max-width: 768px) {
+        padding-block: 64px;
+    }
+}
+
+.title {
+    margin: 0 0 48px;
+    font-size: clamp(32px, 4vw, 48px);
+    letter-spacing: -0.03em;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    min-width: 0;
+    padding: 40px;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-lg);
+
+    transition:
+        border-color 0.2s,
+        transform 0.2s;
+
+    &:hover {
+        border-color: #93addf;
+        transform: translateY(-3px);
+    }
+
+    h3 {
+        margin: 0;
+        font-size: 26px;
+    }
+
+    p {
+        margin: 20px 0 0;
+        color: var(--color-muted);
+        line-height: 1.6;
+    }
+}
