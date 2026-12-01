@@ -1,62 +1,198 @@
 .header {
+    position: relative;
+    z-index: 20;
+
     background: var(--color-primary);
-    color: white;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 84px;
-    gap: 24px;
+    gap: 32px;
+
+    min-height: 92px;
 }
 
 .logo {
-    font-size: 22px;
-    font-weight: 800;
-    white-space: nowrap;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    align-items: flex-start;
 
-    span {
+    line-height: 1.1;
+    text-decoration: none;
+    &Title {
+        display: block;
+        white-space: nowrap;
+        font-size: 23px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+    }
+
+    &Dot {
         color: var(--color-accent);
+    }
+    &Subtitle {
+        margin-top: 3px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
     }
 }
 
-.navigation {
+.desktopNav {
+    margin-left: auto;
+}
+
+.navList {
     display: flex;
-    flex-wrap: wrap;
-    gap: 28px;
+    align-items: center;
+    gap: 30px;
+
     margin: 0;
     padding: 0;
     list-style: none;
 
     a {
-        font-size: 15px;
-        transition: color 0.2s;
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.2s ease;
 
         &:hover {
             color: var(--color-accent);
         }
-
-        &:focus-visible {
-            outline: 2px solid var(--color-accent);
-            outline-offset: 4px;
-        }
-    }
-
-    @media (max-width: 768px) {
-        gap: 12px 18px;
     }
 }
 
-@media (max-width: 600px) {
-    .inner {
-        flex-direction: column;
-        align-items: flex-start;
-        padding-block: 18px;
+.desktopAction {
+    flex-shrink: 0;
+}
+
+.mobileMenu {
+    display: none;
+}
+
+@media (max-width: 1050px) {
+    .desktopNav,
+    .desktopAction {
+        display: none;
     }
 
-    .navigation {
-        gap: 10px 16px;
+    .inner {
+        min-height: 76px;
+    }
+
+    .mobileMenu {
+        display: block;
+        margin-left: auto;
+    }
+
+    .menuToggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 48px;
+        height: 48px;
+
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: var(--radius-md);
+
+        cursor: pointer;
+        list-style: none;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &::marker {
+            content: '';
+        }
+    }
+
+    .menuIcon {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        span {
+            display: block;
+            width: 22px;
+            height: 2px;
+
+            background: white;
+            border-radius: 2px;
+            transition:
+                transform 0.2s,
+                opacity 0.2s;
+        }
+    }
+
+    .mobileMenu[open] {
+        .menuIcon {
+            span:first-child {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            span:nth-child(2) {
+                opacity: 0;
+            }
+
+            span:last-child {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+        }
+    }
+
+    .mobileNav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        padding: 24px;
+        background: var(--color-primary);
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+        box-shadow: 0 16px 30px rgba(0, 0, 0, 0.15);
+
+        ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+
+            margin: 0 0 24px;
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        li a {
+            display: block;
+            padding: 16px 0;
+            font-size: 17px;
+        }
+    }
+}
+
+.logo:focus-visible,
+.navList a:focus-visible,
+.mobileNav a:focus-visible,
+.menuToggle:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menuIcon span,
+    .navList a {
+        transition: none;
     }
 }
