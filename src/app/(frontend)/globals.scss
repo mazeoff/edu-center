@@ -1,14 +1,29 @@
 :root {
+    // Colors
     --color-primary: #10285b;
+    --color-primary-hover: #1b3974;
     --color-accent: #b9f36d;
+    --color-accent-hover: #a8e65b;
+
     --color-background: #f7f8fc;
     --color-surface: #ffffff;
+
     --color-text: #14213d;
     --color-muted: #64748b;
+    --color-border: #e2e8f0;
 
+    // Typography
+    --font-body: var(--font-manrope, Arial, sans-serif);
+
+    // Layout
     --container-width: 1280px;
+    --section-spacing: 112px;
+
+    // Radius
+    --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 20px;
+    --radius-xl: 32px;
 }
 
 *,
@@ -25,7 +40,7 @@ body {
     margin: 0;
     background: var(--color-background);
     color: var(--color-text);
-    font-family: Arial, sans-serif;
+    font-family: var(--font-body);
 }
 
 button,
@@ -41,4 +56,16 @@ a {
 
 button {
     cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --section-spacing: 64px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }

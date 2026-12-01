@@ -11,12 +11,7 @@ export default async function Home() {
 
     return (
         <main>
-            <Hero
-                badge={page.hero.badge}
-                title={page.hero.title}
-                description={page.hero.description}
-                buttonText={page.hero.buttonText}
-            />
+            <Hero data={page.hero} />
 
             <Advantages items={page.advantages ?? []} />
 

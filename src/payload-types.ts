@@ -361,6 +361,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface HomePage {
   id: number;
   hero: {
+    image?: (number | null) | Media;
     badge?: string | null;
     title: string;
     description?: string | null;
@@ -391,6 +392,7 @@ export interface HomePageSelect<T extends boolean = true> {
   hero?:
     | T
     | {
+        image?: T;
         badge?: T;
         title?: T;
         description?: T;

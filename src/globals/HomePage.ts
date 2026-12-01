@@ -14,6 +14,12 @@ export const HomePage: GlobalConfig = {
             type: 'group',
             fields: [
                 {
+                    name: 'image',
+                    label: 'Изображение для первого экрана',
+                    type: 'upload',
+                    relationTo: 'media',
+                },
+                {
                     name: 'badge',
                     label: 'Подпись над заголовком',
                     type: 'text',
