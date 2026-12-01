@@ -371,6 +371,7 @@ export interface HomePage {
     | {
         title: string;
         description?: string | null;
+        icon?: ('users' | 'education' | 'target' | 'support') | null;
         id?: string | null;
       }[]
     | null;
@@ -403,6 +404,7 @@ export interface HomePageSelect<T extends boolean = true> {
     | {
         title?: T;
         description?: T;
+        icon?: T;
         id?: T;
       };
   directions?:

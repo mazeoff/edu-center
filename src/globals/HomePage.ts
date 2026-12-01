@@ -60,6 +60,18 @@ export const HomePage: GlobalConfig = {
                     label: 'Описание',
                     type: 'textarea',
                 },
+                {
+                    name: 'icon',
+                    label: 'Иконка',
+                    type: 'select',
+                    defaultValue: 'users',
+                    options: [
+                        { label: 'Группа', value: 'users' },
+                        { label: 'Образование', value: 'education' },
+                        { label: 'Результат', value: 'target' },
+                        { label: 'Поддержка', value: 'support' },
+                    ],
+                },
             ],
         },
         {

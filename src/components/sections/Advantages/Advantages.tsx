@@ -1,9 +1,17 @@
+import { UsersRound, GraduationCap, Target, HeartHandshake, type LucideIcon } from 'lucide-react'
 import type { HomePage } from '@/payload-types'
 import { Container } from '@/components/ui/Container/Container'
 import styles from './Advantages.module.scss'
 
 type AdvantagesProps = {
     items: NonNullable<HomePage['advantages']>
+}
+
+const icons: Record<string, LucideIcon> = {
+    users: UsersRound,
+    education: GraduationCap,
+    target: Target,
+    support: HeartHandshake,
 }
 
 export function Advantages({ items }: AdvantagesProps) {
@@ -15,20 +23,46 @@ export function Advantages({ items }: AdvantagesProps) {
                 <div className={styles.heading}>
                     <span className={styles.eyebrow}>Почему мы</span>
 
-                    <h2>Почему выбирают нас</h2>
+                    <h2 className={styles.title}>
+                        Учиться может быть проще,
+                        <br />
+                        чем кажется.
+                    </h2>
                 </div>
 
                 <div className={styles.grid}>
-                    {items.map((item, index) => (
-                        <article key={item.id ?? index} className={styles.card}>
-                            <span className={styles.number}>
-                                {String(index + 1).padStart(2, '0')}
-                            </span>
+                    {items.map((item, index) => {
+                        const Icon = icons[item.icon ?? 'users'] ?? UsersRound
 
-                            <h3>{item.title}</h3>
-                            {item.description && <p>{item.description}</p>}
-                        </article>
-                    ))}
+                        return (
+                            <article
+                                key={item.id ?? index}
+                                className={[
+                                    styles.card,
+                                    index === 0 ? styles.featured : '',
+                                    index === 2 ? styles.accent : '',
+                                ]
+                                    .filter(Boolean)
+                                    .join(' ')}
+                            >
+                                <div className={styles.cardTop}>
+                                    <span className={styles.icon}>
+                                        <Icon size={28} strokeWidth={1.75} />
+                                    </span>
+
+                                    <span className={styles.number}>
+                                        {String(index + 1).padStart(2, '0')}
+                                    </span>
+                                </div>
+
+                                <div className={styles.cardContent}>
+                                    <h3>{item.title}</h3>
+
+                                    {item.description && <p>{item.description}</p>}
+                                </div>
+                            </article>
+                        )
+                    })}
                 </div>
             </Container>
         </section>
