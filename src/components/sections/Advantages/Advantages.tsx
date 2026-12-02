@@ -2,6 +2,7 @@ import { UsersRound, GraduationCap, Target, HeartHandshake, type LucideIcon } fr
 import type { HomePage } from '@/payload-types'
 import { Container } from '@/components/ui/Container/Container'
 import styles from './Advantages.module.scss'
+import clsx from 'clsx'
 
 type AdvantagesProps = {
     items: NonNullable<HomePage['advantages']>
@@ -33,17 +34,16 @@ export function Advantages({ items }: AdvantagesProps) {
                 <div className={styles.grid}>
                     {items.map((item, index) => {
                         const Icon = icons[item.icon ?? 'users'] ?? UsersRound
+                        const isFeatured =
+                            index === 0 || (items.length % 2 === 0 && index === items.length - 1)
 
                         return (
                             <article
                                 key={item.id ?? index}
-                                className={[
-                                    styles.card,
-                                    index === 0 ? styles.featured : '',
-                                    index === 2 ? styles.accent : '',
-                                ]
-                                    .filter(Boolean)
-                                    .join(' ')}
+                                className={clsx(styles.card, {
+                                    [styles.featured]: isFeatured,
+                                    [styles.accent]: index === 2,
+                                })}
                             >
                                 <div className={styles.cardTop}>
                                     <span className={styles.icon}>
