@@ -6,7 +6,7 @@ export async function getHomePage() {
 
     return payload.findGlobal({
         slug: 'home-page',
-        depth: 1,
+        depth: 2,
         overrideAccess: false,
     })
 }

@@ -93,5 +93,37 @@ export const HomePage: GlobalConfig = {
                 },
             ],
         },
+        {
+            name: 'teachers',
+            label: 'Преподаватели',
+            type: 'group',
+            fields: [
+                {
+                    name: 'title',
+                    label: 'Заголовок',
+                    type: 'text',
+                    required: true,
+                    defaultValue: 'Преподаватели, которые ведут к результату!',
+                },
+                {
+                    name: 'description',
+                    label: 'Описание',
+                    type: 'textarea',
+                },
+                {
+                    name: 'items',
+                    label: 'Преподаватели',
+                    type: 'relationship',
+                    relationTo: 'teachers',
+                    hasMany: true,
+                    maxRows: 6,
+                    filterOptions: {
+                        isPublished: {
+                            equals: true,
+                        },
+                    },
+                },
+            ],
+        },
     ],
 }
