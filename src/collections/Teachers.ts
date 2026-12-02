@@ -8,10 +8,20 @@ export const Teachers: CollectionConfig = {
     },
     admin: {
         useAsTitle: 'name',
-        defaultColumns: ['name', 'position', 'experience'],
+        defaultColumns: ['name', 'position', 'subject', 'experience', 'isPublished'],
     },
     access: {
-        read: () => true,
+        read: ({ req }) => {
+            if (req.user) {
+                return true
+            }
+
+            return {
+                isPublished: {
+                    equals: true,
+                },
+            }
+        },
         create: ({ req }) => Boolean(req.user),
         update: ({ req }) => Boolean(req.user),
         delete: ({ req }) => Boolean(req.user),
@@ -45,6 +55,17 @@ export const Teachers: CollectionConfig = {
             label: 'Показывать на сайте',
             type: 'checkbox',
             defaultValue: false,
+        },
+        {
+            name: 'subject',
+            label: 'Предмет',
+            type: 'text',
+        },
+        {
+            name: 'photo',
+            label: 'Фотография',
+            type: 'upload',
+            relationTo: 'media',
         },
     ],
 }

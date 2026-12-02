@@ -179,6 +179,8 @@ export interface Teacher {
   description?: string | null;
   experience?: number | null;
   isPublished?: boolean | null;
+  subject?: string | null;
+  photo?: (number | null) | Media;
   updatedAt: string;
   createdAt: string;
 }
@@ -311,6 +313,8 @@ export interface TeachersSelect<T extends boolean = true> {
   description?: T;
   experience?: T;
   isPublished?: T;
+  subject?: T;
+  photo?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -382,6 +386,11 @@ export interface HomePage {
         id?: string | null;
       }[]
     | null;
+  teachers: {
+    title: string;
+    description?: string | null;
+    items?: (number | Teacher)[] | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -413,6 +422,13 @@ export interface HomePageSelect<T extends boolean = true> {
         title?: T;
         description?: T;
         id?: T;
+      };
+  teachers?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        items?: T;
       };
   updatedAt?: T;
   createdAt?: T;
